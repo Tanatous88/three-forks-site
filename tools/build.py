@@ -1,4 +1,4 @@
-import sys, html
+import sys, html, json
 
 e = html.escape
 
@@ -162,16 +162,40 @@ QUOTES = [
 ]
 quotes = ''.join(f'<figure class="quote"><blockquote>“{e(q)}”</blockquote><figcaption>{e(n_)} · {e(w)}</figcaption></figure>' for q, n_, w in QUOTES)
 
+SITE = 'https://threeforksaccommodations.com/'
+INSTAGRAM = 'https://www.instagram.com/threeforksstays/'
+TITLE = 'Pullman, WA Vacation Rentals near WSU · Three Forks Accommodations'
+DESC = ('Six Superhost stays in Pullman, WA, minutes from WSU: two farm stays with mini Highland cows, '
+        'three near downtown and a 1930s cottage. Book on Airbnb.')
+# Organization only: no address, no self-rated review markup.
+LD = json.dumps({
+  '@context': 'https://schema.org', '@type': 'Organization',
+  'name': 'Three Forks Accommodations', 'url': SITE, 'logo': SITE + 'images/logo-512.png',
+  'description': DESC, 'foundingDate': '2023',
+  'areaServed': {'@type': 'City', 'name': 'Pullman, Washington'},
+  'sameAs': [INSTAGRAM] + [u['link'] for u in UNITS],
+}, ensure_ascii=False, indent=1)
+
 page = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three Forks Accommodations · Pullman, WA</title>
-<meta name="description" content="Six Superhost stays in Pullman, Washington, minutes from WSU. Farm animals, EV chargers, karaoke, and warm monkey bread at every check-in.">
+<title>{e(TITLE)}</title>
+<meta name="description" content="{e(DESC)}">
+<link rel="canonical" href="{SITE}">
+<link rel="icon" href="images/logo-192.png" type="image/png">
+<link rel="apple-touch-icon" href="images/logo-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Three Forks Accommodations">
+<meta property="og:url" content="{SITE}">
 <meta property="og:title" content="Three Forks Accommodations · Pullman, WA">
 <meta property="og:description" content="Six Superhost stays near WSU. Every stay starts with warm monkey bread.">
-<meta property="og:image" content="images/garage-1.jpg">
+<meta property="og:image" content="{SITE}images/garage-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{LD}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -295,6 +319,7 @@ page = f'''<!doctype html>
   <p class="brand">Three Forks <span>Accommodations</span></p>
   <p>Hosted by Bruce and Sue in Pullman, Washington. Booking and messaging happen on Airbnb.</p>
   <p class="footer__links">{' · '.join(f'<a href="{u["link"]}" target="_blank" rel="noopener">{e(u["name"])}</a>' for u in UNITS)}</p>
+  <p>Meet the herd on Instagram: <a href="{INSTAGRAM}" target="_blank" rel="noopener">@threeforksstays</a></p>
   <p class="go">Go Cougs!</p>
 </footer>
 <script src="site.js"></script>
