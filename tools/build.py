@@ -269,6 +269,18 @@ page = f'''<!doctype html>
       <img src="images/farm-b-1.jpg" alt="Two Highland calves sharing hay" loading="lazy" width="1200" height="800">
       <img src="images/farm-5.jpg" alt="Fire pit ringed with log seats in the snow" loading="lazy" width="1200" height="800">
     </div>
+    <div class="herd" id="instagram">
+      <div class="herd__pals">
+        <figure><img src="images/herd-cosmic.jpg" alt="Cosmic, a shaggy Highland cow, in the barn" loading="lazy" width="600" height="600"><figcaption><b>Cosmic</b>Highland cow, super friendly</figcaption></figure>
+        <figure><img src="images/herd-cider.jpg" alt="Cider, a white Highland calf, peeking through the fence" loading="lazy" width="600" height="600"><figcaption><b>Cider</b>Highland calf</figcaption></figure>
+        <figure><img src="images/herd-pigs.jpg" alt="Martin and Beasley, a black and a white mini pig, in the hay" loading="lazy" width="600" height="600"><figcaption><b>Martin &amp; Beasley</b>Mini pigs</figcaption></figure>
+      </div>
+      <div class="herd__cta">
+        <p class="eyebrow">Follow the herd</p>
+        <h3>Cow photos, pig antics and Pullman tips on Instagram.</h3>
+        <a class="btn" href="{INSTAGRAM}" target="_blank" rel="noopener">Follow @threeforksstays</a>
+      </div>
+    </div>
   </section>
 
   <section class="groups" id="groups">
