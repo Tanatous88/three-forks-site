@@ -65,6 +65,7 @@ p { margin: 0 0 1em; }
 .btn:hover { background: var(--crimson-dark); transform: translateY(-1px); }
 .btn--light { background: #fff; color: var(--ink); }
 .btn--light:hover { background: #ffe9cf; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 a:focus-visible, button:focus-visible { outline: 3px solid #e0a13a; outline-offset: 3px; }
 
 /* Stats */
